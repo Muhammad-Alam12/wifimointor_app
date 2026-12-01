@@ -1,0 +1,42 @@
+name: wifi_monitor
+description: "WiFi Monitor - honest Wi-Fi, speed and network usage monitoring for Android."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  provider: ^6.1.5
+  sqflite: ^2.4.6
+  path: ^1.9.1
+  fl_chart: ^1.3.2
+  permission_handler: ^13.0.2
+  share_plus: ^13.3.1
+  path_provider: ^2.1.6
+  intl: ^0.20.3
+  xml: ^7.1.0
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.7
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/oui.tsv.gz
+
+# Tests use sqflite_common_ffi. On Linux hosts load the system SQLite
+# (install libsqlite3-dev) instead of downloading a prebuilt binary.
+hooks:
+  user_defines:
+    sqlite3:
+      source:
+        linux: system
+        default: sqlite3
